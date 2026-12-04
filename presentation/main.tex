@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+
+% Codifica, lingua e matematica
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath}
+
+% Formato verticale 4:5 (1080 x 1350 px per carosello LinkedIn)
+\usepackage[
+  paperwidth=19.05cm,
+  paperheight=23.81cm,
+  top=1.2cm,
+  bottom=1.2cm,
+  left=1.35cm,
+  right=1.35cm
+]{geometry}
+
+% Font sans-serif calibrato (mantiene invariate le altezze di pagina)
+\usepackage[scaled=0.96]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Grafica, colori e griglie tcolorbox
+\usepackage{graphicx}
+\graphicspath{{charts/}{./}}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% Palette raffinata coerente con ggplot2
+\definecolor{navy}{HTML}{0F2942}
+\definecolor{navylight}{HTML}{1E4268}
+\definecolor{darkslate}{HTML}{1E293B}
+\definecolor{mutedblue}{HTML}{3B6E8C}
+\definecolor{slatetext}{HTML}{475569}
+\definecolor{accentred}{HTML}{D93848}
+\definecolor{teal}{HTML}{1E8E7E}
+\definecolor{bgcanvas}{HTML}{F4F6F9}
+\definecolor{bordergray}{HTML}{D5DEE8}
+
+\pagecolor{bgcanvas}
+\color{darkslate}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\leftmargini}{1.2em}
+
+% ------------------------------------------------------------------------------
+% COMPONENTI DI LAYOUT FISSI
+% ------------------------------------------------------------------------------
+
+% Header uniforme con linea separatrice pulita
+\newcommand{\slideheader}[2]{%
+  \noindent
+  \tcbox[colback=navy, colframe=navy, arc=3pt, boxsep=3pt, left=7pt, right=7pt, top=2.5pt, bottom=2.5pt]{%
+    \textcolor{white}{\scriptsize\textbf{#1}}%
+  }%
+  \hfill
+  \raisebox{2pt}{\footnotesize\bfseries\textcolor{slatetext}{#2}}%
+  \par\vspace{0.3cm}%
+  {\color{bordergray}\hrule height 0.8pt}%
+  \par\vspace{0.5cm}%
+}
+
+% Footer ancorato in basso su ogni slide
+\newcommand{\slidefooter}[1]{%
+  \vfill
+  {\color{bordergray}\hrule height 0.8pt}%
+  \par\vspace{0.28cm}%
+  \noindent
+  {\footnotesize\textcolor{slatetext}{\textbf{Mattia Macchi} \,$\cdot$\, Portfolio Data Analysis}}%
+  \hfill
+  {\footnotesize\bfseries\textcolor{navy}{#1}}%
+}
+
+% Card bianca per incorniciare i grafici PNG
+\newtcolorbox{chartcard}{
+  colback=white,
+  colframe=bordergray,
+  boxrule=0.8pt,
+  arc=6pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.45cm,
+  after skip=0.45cm
+}
+
+% Box conclusivo con leggera tinta di sfondo coordinata al bordo
+\newtcolorbox{takeawaybox}[1][navy]{
+  colback=#1!4!white,
+  colframe=#1,
+  leftrule=4.5pt,
+  rightrule=0.5pt,
+  toprule=0.5pt,
+  bottomrule=0.5pt,
+  arc=4pt,
+  left=11pt,
+  right=11pt,
+  top=9pt,
+  bottom=9pt
+}
+
+% Badge competenze (distribuiti su singola riga)
+\newcommand{\techbadge}[1]{%
+  \tcbox[colback=white, colframe=bordergray, boxrule=0.8pt, arc=4pt, boxsep=3pt, left=6.5pt, right=6.5pt, top=3.5pt, bottom=3.5pt]{%
+    \footnotesize\bfseries\textcolor{navy}{#1}%
+  }%
+}
+
+% Pillola numerica inline per la Slide 5
+\newcommand{\stepbadge}[2]{%
+  \tcbox[colback=#1, colframe=#1, arc=3pt, boxsep=1.5pt, left=4.5pt, right=4.5pt, top=1.5pt, bottom=1.5pt]{%
+    \textcolor{white}{\scriptsize\bfseries #2}%
+  }%
+}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: COPERTINA
+% ==============================================================================
+\slideheader{HR \& PEOPLE ANALYTICS}{STUDIO EMPIRICO}
+
+\vspace{0.3cm}
+{\fontsize{27}{33}\selectfont\bfseries\textcolor{navy}{%
+  Determinanti del turnover volontario ed equità retributiva%
+}}
+
+\par\vspace{0.45cm}
+{\large\textcolor{slatetext}{%
+  Analisi econometrica su 1.470 dipendenti (IBM HR Dataset): fattori associati alle dimissioni, differenziali salariali per genere e stima dei costi di sostituzione.%
+}}
+
+\par\vspace{0.65cm}
+\noindent\makebox[\linewidth][s]{%
+  \techbadge{R}\hfill
+  \techbadge{tidyverse}\hfill
+  \techbadge{GLM / OLS}\hfill
+  \techbadge{ggplot2}\hfill
+  \techbadge{Monte Carlo}%
+}
+
+\par\vspace{0.9cm}
+
+% Griglia simmetrica a 3 colonne per i KPI con bordo superiore colorato
+\begin{tcbraster}[
+  raster columns=3,
+  raster equal height=rows,
+  raster column skip=0.35cm,
+  raster before skip=0pt,
+  raster after skip=0.8cm
+]
+  \begin{tcolorbox}[colback=white, colframe=bordergray, toprule=3pt, colframe=navy, leftrule=0.6pt, rightrule=0.6pt, bottomrule=0.6pt, arc=6pt, left=10pt, right=10pt, top=11pt, bottom=11pt]
+    {\scriptsize\bfseries\textcolor{slatetext}{CAMPIONE ANALIZZATO}}\\[6pt]
+    {\fontsize{25}{29}\selectfont\bfseries\textcolor{navy}{1.470}}\\[6pt]
+    {\footnotesize\textcolor{slatetext}{Dipendenti su 3 reparti e 9 ruoli (IBM HR, Kaggle)}}
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=white, colframe=bordergray, toprule=3pt, colframe=accentred, leftrule=0.6pt, rightrule=0.6pt, bottomrule=0.6pt, arc=6pt, left=10pt, right=10pt, top=11pt, bottom=11pt]
+    {\scriptsize\bfseries\textcolor{slatetext}{FATTORE CRITICO}}\\[6pt]
+    {\fontsize{25}{29}\selectfont\bfseries\textcolor{accentred}{5,18x}}\\[6pt]
+    {\footnotesize\textcolor{slatetext}{Odds Ratio di dimissioni con straordinari}}
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=white, colframe=bordergray, toprule=3pt, colframe=teal, leftrule=0.6pt, rightrule=0.6pt, bottomrule=0.6pt, arc=6pt, left=10pt, right=10pt, top=11pt, bottom=11pt]
+    {\scriptsize\bfseries\textcolor{slatetext}{RISPARMIO STIMATO}}\\[6pt]
+    {\fontsize{25}{29}\selectfont\bfseries\textcolor{teal}{1,19M\$}}\\[6pt]
+    {\footnotesize\textcolor{slatetext}{Tagliando del 30\% gli straordinari (1.000 sim.)}}
+  \end{tcolorbox}
+\end{tcbraster}
+
+\begin{takeawaybox}[navy]
+  \textbf{\textcolor{navy}{Domanda di ricerca}}\\[4pt]
+  {\small Quali variabili operative e retributive incidono sulla probabilità di dimissioni a parità di inquadramento, e quale risparmio produce una riduzione mirata degli straordinari?}
+\end{takeawaybox}
+
+\par\vspace{0.35cm}
+
+\begin{takeawaybox}[mutedblue]
+  \textbf{\textcolor{mutedblue}{Articolazione dell'analisi}}\\[4pt]
+  {\small \textbf{1.} Modello logit sulle dimissioni \quad $\cdot$ \quad \textbf{2.} Verifica equità salariale (OLS) \quad $\cdot$ \quad \textbf{3.} Costo del turnover per reparto}
+\end{takeawaybox}
+
+\slidefooter{1 / 5 \,$\rightarrow$}
+\newpage
+
+% ==============================================================================
+% SLIDE 2: DRIVER DI TURNOVER
+% ==============================================================================
+\slideheader{01 \,|\, DETERMINANTI DEL TURNOVER}{REGRESSIONE LOGISTICA}
+
+{\fontsize{20}{25}\selectfont\bfseries\textcolor{navy}{%
+  Gli straordinari quintuplicano l'odds di dimissioni volontarie%
+}}
+\par\vspace{0.2cm}
+{\small\textcolor{slatetext}{%
+  Stima multivariata (GLM binomiale) a parità di livello gerarchico, anzianità e soddisfazione.%
+}}
+
+\begin{chartcard}
+  \centering
+  \includegraphics[width=0.98\linewidth]{01_forest_plot_odds_ratio.png}
+\end{chartcard}
+
+\begin{takeawaybox}[accentred]
+  \textbf{\textcolor{accentred}{Risultati principali (diagnostica multicollinearità: tutti i GVIF $< 2$):}}
+  \begin{itemize}
+    \setlength\itemsep{3pt}
+    \item \textbf{Straordinari (OverTime):} rappresentano la variabile con l'effetto più marcato ($\text{OR} = 5{,}18$; $p < 0{,}001$).
+    \item \textbf{Stagnazione di ruolo:} gli anni trascorsi dall'ultima promozione aumentano il rischio di uscita; il solo livello salariale relativo non compensa il sovraccarico lavorativo.
+  \end{itemize}
+\end{takeawaybox}
+
+\slidefooter{2 / 5 \,$\rightarrow$}
+\newpage
+
+% ==============================================================================
+% SLIDE 3: EQUITÀ RETRIBUTIVA
+% ==============================================================================
+\slideheader{02 \,|\, EQUITÀ RETRIBUTIVA}{MODELLO LOG-LINEARE}
+
+{\fontsize{20}{25}\selectfont\bfseries\textcolor{navy}{%
+  Assenza di gap salariale di genere a parità di mansione e livello%
+}}
+\par\vspace{0.2cm}
+{\small\textcolor{slatetext}{%
+  Distribuzione del Compa-Ratio (retribuzione individuale rispetto alla media dei pari ruolo e livello).%
+}}
+
+\begin{chartcard}
+  \centering
+  \includegraphics[width=0.98\linewidth]{02_pay_equity_comparatio.png}
+\end{chartcard}
+
+\begin{takeawaybox}[teal]
+  \textbf{\textcolor{teal}{Risultati della verifica salariale:}}
+  \begin{itemize}
+    \setlength\itemsep{3pt}
+    \item \textbf{Differenziale di genere assente:} nella regressione su $\log(\text{MonthlyIncome})$ ($R^2$ corretto $= 0{,}89$), l'effetto del genere è trascurabile ($p = 0{,}7028$; $p = 0{,}6968$ con errori standard robusti HC3).
+    \item \textbf{Dispersione interna:} il Compa-Ratio individua i singoli dipendenti sotto la soglia del \textbf{90\%} su cui concentrare eventuali revisioni retributive.
+  \end{itemize}
+\end{takeawaybox}
+
+\slidefooter{3 / 5 \,$\rightarrow$}
+\newpage
+
+% ==============================================================================
+% SLIDE 4: IMPATTO FINANZIARIO
+% ==============================================================================
+\slideheader{03 \,|\, IMPATTO ECONOMICO}{SIMULAZIONE MONTE CARLO}
+
+{\fontsize{20}{25}\selectfont\bfseries\textcolor{navy}{%
+  R\&D e Sales concentrano il 96,1\% dei costi annui di sostituzione%
+}}
+\par\vspace{0.2cm}
+{\small\textcolor{slatetext}{%
+  Valutazione economica delle uscite (ipotesi prudenziale: costo di rimpiazzo pari al 75\% della RAL).%
+}}
+
+\begin{chartcard}
+  \centering
+  \includegraphics[width=0.98\linewidth]{03_turnover_cost_dept.png}
+\end{chartcard}
+
+\begin{takeawaybox}[navy]
+  \textbf{\textcolor{navy}{Distribuzione dei costi e stima di risparmio:}}
+  \begin{itemize}
+    \setlength\itemsep{4pt}
+    \item \textbf{Confronto tra reparti:} Sales registra il tasso di uscita più alto (\textbf{20,6\%}), mentre R\&D assorbe la quota maggiore in valore assoluto per dimensione dell'organico.
+    \item \textbf{Simulazione (1.000 iterazioni):} riducendo del \textbf{30\%} il ricorso agli straordinari si ottiene un risparmio medio atteso di \textbf{1.192.098\$} (IC 95\%: 1,06M\$--1,33M\$).
+  \end{itemize}
+\end{takeawaybox}
+
+\slidefooter{4 / 5 \,$\rightarrow$}
+\newpage
+
+% ==============================================================================
+% SLIDE 5: METODOLOGIA E CODICE
+% ==============================================================================
+\slideheader{04 \,|\, NOTA METODOLOGICA}{CODICE E DATI}
+
+{\fontsize{20}{25}\selectfont\bfseries\textcolor{navy}{%
+  Struttura dell'analisi e riproducibilità%
+}}
+\par\vspace{0.2cm}
+{\small\textcolor{slatetext}{%
+  Quattro passaggi sequenziali sviluppati interamente in R sul dataset pubblico IBM HR Analytics.%
+}}
+
+\par\vspace{0.55cm}
+
+% Griglia 2x2 simmetrica con pillole numerate inline (non aggiunge righe)
+\begin{tcbraster}[
+  raster columns=2,
+  raster equal height=rows,
+  raster column skip=0.4cm,
+  raster row skip=0.4cm,
+  raster before skip=0pt,
+  raster after skip=0.6cm
+]
+  \begin{tcolorbox}[colback=white, colframe=bordergray, boxrule=0.7pt, arc=5pt, left=10pt, right=10pt, top=11pt, bottom=11pt]
+    \stepbadge{navy}{01}\enspace{\normalsize\bfseries\textcolor{darkslate}{Pulizia e controllo dati}}\\[7pt]
+    {\footnotesize\textcolor{slatetext}{Verifica duplicati, controllo di coerenza temporale sulle anzianità ed esclusione automatica delle variabili a varianza zero.}}
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=white, colframe=bordergray, boxrule=0.7pt, arc=5pt, left=10pt, right=10pt, top=11pt, bottom=11pt]
+    \stepbadge{mutedblue}{02}\enspace{\normalsize\bfseries\textcolor{darkslate}{Indicatori retributivi}}\\[7pt]
+    {\footnotesize\textcolor{slatetext}{Calcolo del \textit{Compa-Ratio} per gruppo di pari (Ruolo $\times$ Livello), percentili salariali, indice di stagnazione e costo di sostituzione.}}
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=white, colframe=bordergray, boxrule=0.7pt, arc=5pt, left=10pt, right=10pt, top=11pt, bottom=11pt]
+    \stepbadge{teal}{03}\enspace{\normalsize\bfseries\textcolor{darkslate}{Stima e diagnostica}}\\[7pt]
+    {\footnotesize\textcolor{slatetext}{Regressione logistica multivariata per gli Odds Ratio di uscita e regressione OLS log-lineare con errori standard robusti HC3.}}
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=white, colframe=bordergray, boxrule=0.7pt, arc=5pt, left=10pt, right=10pt, top=11pt, bottom=11pt]
+    \stepbadge{accentred}{04}\enspace{\normalsize\bfseries\textcolor{darkslate}{Simulazione Monte Carlo}}\\[7pt]
+    {\footnotesize\textcolor{slatetext}{Stima delle probabilità predette su 1.000 estrazioni casuali per quantificare il risparmio medio e l'intervallo di confidenza.}}
+  \end{tcolorbox}
+\end{tcbraster}
+
+% Card finale scura a contrasto (mantiene la stessa altezza del box precedente)
+\begin{tcolorbox}[
+  colback=navy,
+  colframe=navy,
+  boxrule=0.6pt,
+  arc=5pt,
+  left=12pt,
+  right=12pt,
+  top=10pt,
+  bottom=10pt
+]
+  \textbf{\textcolor{white}{Fonte dati e codice sorgente}}\\[4pt]
+  {\small\textcolor{bordergray}{Analisi basata sul dataset pubblico \textbf{\textcolor{white}{IBM HR Analytics Employee Attrition \& Performance}} (Kaggle). Script R, dataset elaborato e grafici sono disponibili su GitHub:}}\\[6pt]
+  \tcbox[colback=navylight, colframe=mutedblue, boxrule=0.6pt, arc=3pt, left=6pt, right=6pt, top=3pt, bottom=3pt]{%
+    \texttt{\small\textcolor{white}{github.com/tuo-username/hr-attrition-pay-equity}}%
+  }
+\end{tcolorbox}
+
+\slidefooter{5 / 5}
+
+\end{document}
